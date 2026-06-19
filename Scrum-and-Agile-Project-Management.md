@@ -1,92 +1,190 @@
+
+# Scrum and Agile Project Management
+
+## Contents
+
+- [Setting up Jira](#setting-up-jira)
+- [Setting up the Gantt Chart](#setting-up-the-gantt-chart)
+- [Product and Sprint Backlog](#product-and-sprint-backlog)
+- [Sprint Burndown Chart](#sprint-burndown-chart)
+
+---
+
 ## Setting up Jira
 
+### Step 1: Create an Atlassian Account
 
 ![Jira Home](https://raw.githubusercontent.com/Yi-ChyunWong/Wearables/main/images/Scrum_and_Agile_Project_Management/atlassian_home_1-0.png)
-1. Create an [Atlassian](https://www.atlassian.com/) account.
 
+Create an Atlassian account.
+
+### Step 2: Create a New Jira Workspace
 
 ![New Jira workspace](https://raw.githubusercontent.com/Yi-ChyunWong/Wearables/main/images/Scrum_and_Agile_Project_Management/jira_home_2.png)
-2. Open up a new Jira workspace.
+
+Open up a new Jira workspace.
+
+### Step 3: Select the Scrum Template
 
 ![Jira options](https://raw.githubusercontent.com/Yi-ChyunWong/Wearables/main/images/Scrum_and_Agile_Project_Management/jira_options_3.png)
-3. Choose the Scrum template.
+
+Choose the Scrum template.
+
+### Step 4: Use the Scrum Template
 
 ![Scrum Template](https://raw.githubusercontent.com/Yi-ChyunWong/Wearables/main/images/Scrum_and_Agile_Project_Management/scrum_choose_4.png)
-4. Click on "Use Template".
+
+Click on **Use Template**.
+
+### Step 5: Select a Team-Managed Space
 
 ![Scrum Template 2](https://raw.githubusercontent.com/Yi-ChyunWong/Wearables/main/images/Scrum_and_Agile_Project_Management/scrum_options_5.png)
-5. Click on "Select a team-managed space".
+
+Click on **Select a team-managed space**.
+
+### Step 6: Configure the Workspace
 
 ![Space settings](https://raw.githubusercontent.com/Yi-ChyunWong/Wearables/main/images/Scrum_and_Agile_Project_Management/scrum_setup_6.png)
-6. Give the workspace a name, and let it generate a key.
+
+Give the workspace a name, and let it generate a key.
+
+### Step 7: Invite Teammates
 
 ![Jira invite](https://raw.githubusercontent.com/Yi-ChyunWong/Wearables/main/images/Scrum_and_Agile_Project_Management/invite_7.png)
-7. Invite your teammates to the workspace (each member must create an Atlassian account).
+
+Invite your teammates to the workspace.
+
+> **Note**
+> Each member must create an Atlassian account before they can be invited.
+
+### Step 8: Workspace Complete
 
 ![Jira done](https://raw.githubusercontent.com/Yi-ChyunWong/Wearables/main/images/Scrum_and_Agile_Project_Management/scrum_done_7.png)
-8. You have setup your Scrum workspace!
+
+You have setup your Scrum workspace!
+
+---
 
 ## Setting up the Gantt Chart
 
+### Step 1: Open the Timeline View
+
 ![Select timeline](https://raw.githubusercontent.com/Yi-ChyunWong/Wearables/main/images/Scrum_and_Agile_Project_Management/gantt_select_13-0.png)
-1. Select Timeline on the navigation bar.
+
+Select **Timeline** on the navigation bar.
+
+### Step 2: Create Epics
 
 ![Add epic](https://raw.githubusercontent.com/Yi-ChyunWong/Wearables/main/images/Scrum_and_Agile_Project_Management/gantt_13.png)
-2. Add epics to your Gantt chart. These are longer term goals that you want to set at the beginning of the semester, and if there are more objectives to be done, you could also add new ones along the way.
+
+Add epics to your Gantt chart.
+
+### Step 3: Modify Epic Dates and Details
 
 ![Gantt items](https://raw.githubusercontent.com/Yi-ChyunWong/Wearables/main/images/Scrum_and_Agile_Project_Management/gantt_settings_14-1.png)
-3. You can change the dates of the epics by clicking on the timeline and dragging the bars, or click on the epics to change the details of the objectives.
+
+You can change the dates of the epics by dragging the timeline bars or by opening the epic details.
+
+### Step 4: Configure Epic Properties
 
 ![Gantt details](https://raw.githubusercontent.com/Yi-ChyunWong/Wearables/main/images/Scrum_and_Agile_Project_Management/gantt_details_15.png)
-4. In the detailed view, you can change the color (you can color-code different goals), asignee, start and end dates, etc. You can also add child work items, which would be sub-tasks of the objective.
+
+In the detailed view, you can change the color, assignee, start date, end date, and other settings.
+
+### Step 5: Add Child Work Items
 
 ![Gantt details](https://raw.githubusercontent.com/Yi-ChyunWong/Wearables/main/images/Scrum_and_Agile_Project_Management/gantt_child_17-2.png)
-5. Adding child work items would automatically populate them as tasks in your product backlog.
+
+Adding child work items automatically populates them as tasks in the product backlog.
+
+### Step 6: Set Child Work Item Types
 
 ![Subtask work type](https://raw.githubusercontent.com/Yi-ChyunWong/Wearables/main/images/Scrum_and_Agile_Project_Management/gantt_work_type_18.png)
-6. Clicking into the child work items, you can change their work types. You would likely be using the "Task" work type, but you can change them to whichever one you see fit.
+
+You can change the work type of child work items, such as **Task**.
+
+---
 
 ## Product and Sprint Backlog
 
+### Step 1: Open the Backlog
+
 ![Select backlog](https://raw.githubusercontent.com/Yi-ChyunWong/Wearables/main/images/Scrum_and_Agile_Project_Management/backlog_select_8-0.png)
-1. Select Backlog on the navigation bar.
+
+Select **Backlog** on the navigation bar.
+
+### Step 2: Create Tasks
 
 ![Create in backlog](https://raw.githubusercontent.com/Yi-ChyunWong/Wearables/main/images/Scrum_and_Agile_Project_Management/backlog_8.png)
-2. If you have made child work items in the Gantt chart, you would see them in the backlog. If not, you can create tasks in directly in the product backlog (this would not be reflected on the Gantt chart).
+
+Create tasks directly in the product backlog or use child work items created from the Timeline.
+
+### Step 3: Assign and Update Tasks
 
 ![Added backlog items](https://raw.githubusercontent.com/Yi-ChyunWong/Wearables/main/images/Scrum_and_Agile_Project_Management/backlog_items_8.png)
-3. You can change the task status and assign them to your teammates.
 
+Change task status and assign tasks to teammates.
+
+### Step 4: Open Task Details
 
 ![Backlog details](https://raw.githubusercontent.com/Yi-ChyunWong/Wearables/main/images/Scrum_and_Agile_Project_Management/backlog_items_8.png)
-4. You can also change other task settings by clicking on the task and opening up the detailed view.
+
+Open the detailed view to modify task settings.
+
+### Step 5: Modify Additional Task Settings
 
 ![Backlog details](https://raw.githubusercontent.com/Yi-ChyunWong/Wearables/main/images/Scrum_and_Agile_Project_Management/backlog_item_details_9.png)
-5. You can also change other task settings by clicking on the task and opening up the detailed view.
+
+Change other task settings in the detailed view.
+
+### Step 6: Create a Sprint
 
 ![Sprint log](https://raw.githubusercontent.com/Yi-ChyunWong/Wearables/main/images/Scrum_and_Agile_Project_Management/sprint_log_10.png)
-6. Drag the tasks from the backlog to the sprint log above. After adding the tasks, click Start Sprint. More tasks could be added after the sprint has begun.
+
+Drag tasks into the sprint and click **Start Sprint**.
+
+### Step 7: Configure Sprint Dates
 
 ![Start sprint](https://raw.githubusercontent.com/Yi-ChyunWong/Wearables/main/images/Scrum_and_Agile_Project_Management/start_sprint_11.png)
-7. Set the start and end date for the sprint, and click Start.
+
+Set the sprint start and end dates and click **Start**.
+
+### Step 8: Manage Sprint Progress
 
 ![Sprint board view](https://raw.githubusercontent.com/Yi-ChyunWong/Wearables/main/images/Scrum_and_Agile_Project_Management/sprint_boad_12.png)
-8. After starting the sprint, you will be taken to the board view. You can go back to the Backlog from the navigation bar to add tasks or change task status. Remember to constantly update your sprint log and backlog to reflect your progress. When the sprint is completed, click Complete sprint (you can also do this is the Backlog view).
+
+Track progress from the board view and update tasks throughout the sprint.
+
+### Step 9: Complete the Sprint
 
 ![Complete sprint](https://raw.githubusercontent.com/Yi-ChyunWong/Wearables/main/images/Scrum_and_Agile_Project_Management/sprint_complete_16.png)
-9. If you have tasks that are not marked as "Done" when completing a sprint, you can choose to have them be moved to a new sprint or to the backlog.
+
+Choose whether unfinished tasks should move to a new sprint or return to the backlog.
+
+---
 
 ## Sprint Burndown Chart
 
+### Step 1: Add Reports to Navigation
+
 ![Add report](https://raw.githubusercontent.com/Yi-ChyunWong/Wearables/main/images/Scrum_and_Agile_Project_Management/reports_18.png)
-1. The sprint burndown charts are available in the Reports view. On the navigation bar, click on the Add button, then click on Reports, and lastly, click on Add to navigation.
+
+Open **Add → Reports → Add to navigation**.
+
+### Step 2: Open More Reports
 
 ![Report home](https://raw.githubusercontent.com/Yi-ChyunWong/Wearables/main/images/Scrum_and_Agile_Project_Management/reports_home_19.png)
-2. In the Reports view, you can look at different stats of your project. For the sprint burndown chart, click on More reports.
 
+In the Reports view, click **More reports**.
+
+### Step 3: Select Sprint Burndown Chart
 
 ![Burndown](https://raw.githubusercontent.com/Yi-ChyunWong/Wearables/main/images/Scrum_and_Agile_Project_Management/reports_more_20.png)
-3. Choose the Sprint burndown chart.
+
+Choose the **Sprint burndown chart**.
+
+### Step 4: Configure the Burndown Chart
 
 ![Sprint burndown](https://raw.githubusercontent.com/Yi-ChyunWong/Wearables/main/images/Scrum_and_Agile_Project_Management/burndown_21.png)
-4. Choose the correct sprint for your burndown chart, and select Work item count for the Estimation field. 
+
+Choose the correct sprint and select **Work item count** for the Estimation field.
