@@ -1,4 +1,3 @@
-
 # Scrum and Agile Project Management
 
 ## Contents
@@ -13,7 +12,6 @@
 - [Sprint Burndown Chart](#sprint-burndown-chart)
 
 ---
-
 ## Weekly Deliverables
 
 ### Sprint Log
@@ -96,7 +94,6 @@ Here is a weekly checklist you can refer to at the end of each sprint:
 ## Setting up Jira
 
 ### Step 1: Create an Atlassian Account
-
 ![Jira Home](https://raw.githubusercontent.com/Yi-ChyunWong/Wearables/main/images/Scrum_and_Agile_Project_Management/atlassian_home_1-0.png)
 
 Create an Atlassian account.
