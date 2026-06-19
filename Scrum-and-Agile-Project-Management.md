@@ -3,10 +3,90 @@
 
 ## Contents
 
+- [Weekly Deliverables](#weekly-deliverables)
 - [Setting up Jira](#setting-up-jira)
 - [Setting up the Gantt Chart](#setting-up-the-gantt-chart)
 - [Product and Sprint Backlog](#product-and-sprint-backlog)
 - [Sprint Burndown Chart](#sprint-burndown-chart)
+
+---
+
+## Weekly Deliverables
+
+### Sprint Log
+
+For every week, the team would upload a new file to the project [Box](https://box.duke.edu/) folder called **"Sprint \<sprint number> Log"** with the following information:
+- Technical leadership roles
+    - Hardware leader: _name of the team member leading hardware_
+    - Software leader: _name of the team member leading software_
+    - Communications leader: _name of the team member leading communications (BLE, WiFi, ...)_
+    - HCI & UX leader: _name of the team member leading HCI and user experience_
+- Scrum leadership roles
+    - Product owner: team member name
+    - Scrum master: team member name
+    - Devil's advocate: team member name
+- A figure/screenshot of the sprint burndown chart (see [Sprint Burndown Chart](#sprint-burndown-chart))
+- A screenshot of the product backlog at the sprint's end (see [Product and Sprint Backlog](#product-and-sprint-backlog))
+- A screenshot of the sprint backlog at the sprint's beginning
+- A screenshot of the sprint backlog at the sprint's end _(might be empty or not)_
+- Updated project timeline/Gantt chart (see [Setting up the Gantt Chart](#setting-up-the-gantt-chart))
+- Meetings' minutes:
+    - Sprint planning meeting (meeting date):
+        - _meeting notes_
+    - "Daily scrum" meeting 1 (meeting date):
+        - _meeting notes_
+    - "Daily scrum" meeting 2 (meeting date):
+        - _meeting notes_
+    - Sprint review meeting (meeting date):
+        - _meeting notes_
+    - Sprint retrospective meeting (meeting date):
+        - _meeting notes_
+> **Note**
+> Each member must have at least one technical leadership role and one scrum leadership role. The roles could change during the semester according to the team's preferences.
+---
+
+### Personal Progress Report
+
+At the start of the semester, each team member must create a file called **"Progress Report \<team member name>"** that shows the weekly progress of each team member. For every week, each team member must report their progress by adding to the top of the file the following information:
+- Sprint number
+- Date: _the date you wrote the progress report_
+- What I worked on during this sprint: _briefly describe -- using "done" tasks from the sprint backlog -- your individual contribution to the project during the past week._
+- What I plan to work on during the upcoming sprint: _briefly describe -- using "to do" tasks from the next sprint backlog -- your individual work plan for the upcoming week._
+- Expected challenges: _briefly state any expected challenges for the upcoming sprint._
+---
+
+### Weekly Checklist
+
+Here is a weekly checklist you can refer to at the end of each sprint:
+
+#### Update Progress Report (for each team member)
+- [ ] Sprint number
+- [ ] Date
+- [ ] What I worked on during this sprint
+- [ ] What I plan to work on during the upcoming sprint
+- [ ] Expected challenges
+
+#### Sprint Log
+- [ ] Technical leadership roles
+    - [ ] Hardware leader
+    - [ ] Software leader
+    - [ ] Communications leader
+    - [ ] HCI & UX leader
+- [ ] Scrum leadership roles
+    - [ ] Product owner
+    - [ ] Scrum master
+    - [ ] Devil's advocate
+- [ ] Sprint burndown chart
+- [ ] Product backlog at sprint's end
+- [ ] Sprint backlog at sprint's beginning
+- [ ] Sprint backlog at sprint's end
+- [ ] Updated Gantt chart
+- [ ] Meeting minutes
+    - [ ] Sprint planning
+    - [ ] Daily scrum 1
+    - [ ] Daily scrum 2
+    - [ ] Sprint review
+    - [ ] Sprint retrospective
 
 ---
 
@@ -48,11 +128,11 @@ Click on **Select a team-managed space**.
 
 Give the workspace a name, and let it generate a key.
 
-### Step 7: Invite Teammates
+### Step 7: Invite Team Members
 
 ![Jira invite](https://raw.githubusercontent.com/Yi-ChyunWong/Wearables/main/images/Scrum_and_Agile_Project_Management/invite_7.png)
 
-Invite your teammates to the workspace.
+Invite your team members to the workspace.
 
 > **Note**
 > Each member must create an Atlassian account before they can be invited.
@@ -123,7 +203,7 @@ Create tasks directly in the product backlog or use child work items created fro
 
 ![Added backlog items](https://raw.githubusercontent.com/Yi-ChyunWong/Wearables/main/images/Scrum_and_Agile_Project_Management/backlog_items_8.png)
 
-Change task status and assign tasks to teammates.
+Change task status and assign tasks to team members.
 
 ### Step 4: Open Task Details
 
