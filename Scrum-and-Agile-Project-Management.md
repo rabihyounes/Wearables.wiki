@@ -1,6 +1,7 @@
 ## Setting up Jira
 
-![Jira Home](images/atlassian_home_1-0.png)
+
+![Jira Home](https://github.com/Yi-ChyunWong/Wearables/blob/main/images/Scrum%20and%20Agile%20Project%20Management/atlassian_home_1-0.png)
 1. Create an [Atlassian](https://www.atlassian.com/) account.
 
 
