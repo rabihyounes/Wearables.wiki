@@ -1,0 +1,8 @@
+- [Weekly Deliverables](#weekly-deliverables)
+    - [Sprint Log](#sprint-log)
+    - [Personal Progress Report](#personal-progress-report)
+    - [Weekly Checklist](#weekly-checklist)
+- [Setting up Jira](#setting-up-jira)
+- [Setting up the Gantt Chart](#setting-up-the-gantt-chart)
+- [Product and Sprint Backlog](#product-and-sprint-backlog)
+- [Sprint Burndown Chart](#sprint-burndown-chart)
