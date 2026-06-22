@@ -46,6 +46,49 @@ For every week, the team would upload a new file to the project [Box](https://bo
 > Each member must have at least one technical leadership role and one scrum leadership role. The roles could change during the semester according to the team's preferences.
 ---
 
+#### Example
+In `Sprint 1 Log (.docx or .pdf)`:
+
+- Technical leadership Roles
+    - Hardware leader: Team member A
+    - Software leader: Team Member B
+    - Communications leader: Team member C
+    - HCI & UX leader: Team member D
+- Scrum leadership roles
+    - Product owner: Team member C
+    - Scrum master: Team member D
+    - Devil's advocate: Team member A, B
+- Sprint burndown
+![Burndown eg](https://raw.githubusercontent.com/Yi-ChyunWong/Wearables/main/images/Scrum_and_Agile_Project_Management/burndown_eg_22.png)
+- Product Backlog
+![Product backlog eg](https://raw.githubusercontent.com/Yi-ChyunWong/Wearables/main/images/Scrum_and_Agile_Project_Management/sprint_backlog_end_25.png)
+- Sprint backlog (beginning)
+![Sprint backlog start eg](https://raw.githubusercontent.com/Yi-ChyunWong/Wearables/main/images/Scrum_and_Agile_Project_Management/sprint_log_start_23.png)
+- Sprint backlog (end)
+![Sprint backlog end eg](https://raw.githubusercontent.com/Yi-ChyunWong/Wearables/main/images/Scrum_and_Agile_Project_Management/sprint_log_end_24.png)
+- Gantt chart
+![Gantt eg](https://raw.githubusercontent.com/Yi-ChyunWong/Wearables/main/images/Scrum_and_Agile_Project_Management/gantt_eg_26.png)
+- Meetings' minutes:
+    - Sprint planning meeting (9/1/2026):
+        - Team member A will prototype circuit with breadboard and order sensors
+        - Team member B, C, D will research apps
+    - "Daily scrum" meeting 1 (9/3/2026):
+        - Team member A will make a list of sensors to order
+        - Team member C will look into apps that support bluetooth devices
+    - "Daily scrum" meeting 2 (9/5/2026):
+        - Sensors ordered, Team member A will continue working on circuit
+        - Continue researching apps
+    - Sprint review meeting (9/7/2026):
+        - Sensors ordered
+        - Breadboard prototype done
+        - Researched Garmin apps
+        - Continue researching other product lines
+    - Sprint retrospective meeting (9/7/2026):
+        - What went well: most tasks accomplished; team member D was helpful with the hardware; team member B and C found many good resources
+        - Improvements: more communication between the team; team member D can help out with Jira
+
+---
+
 ### Personal Progress Report
 
 At the start of the semester, each team member must create a file called **"Progress Report \<team member name>"** that shows the weekly progress of each team member. For every week, each team member must report their progress by adding to the top of the file the following information:
@@ -54,6 +97,20 @@ At the start of the semester, each team member must create a file called **"Prog
 - What I worked on during this sprint: _briefly describe -- using "done" tasks from the sprint backlog -- your individual contribution to the project during the past week._
 - What I plan to work on during the upcoming sprint: _briefly describe -- using "to do" tasks from the next sprint backlog -- your individual work plan for the upcoming week._
 - Expected challenges: _briefly state any expected challenges for the upcoming sprint._
+---
+#### Example
+In `Progress Report Team Member A (.docx or .pdf)`:
+- Sprint 1
+- Date: 9/7/2026
+- What I worked on during this sprint:
+    - Ordered sensors from the stock room
+    - Built and tested circuit prototype on breadboard
+- What I plan to work on during the upcoming sprint: 
+    - Research similar devices
+    - Help team member C with bluetooth
+    - Learn how to use KiCad to make custom PCB
+- Expected challenges:
+    - Bluetooth connection on iOS devices
 ---
 
 ### Weekly Checklist
