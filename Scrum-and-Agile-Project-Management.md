@@ -145,7 +145,8 @@ Here is a weekly checklist you can refer to at the end of each sprint:
     - [ ] Daily scrum 2
     - [ ] Sprint review
     - [ ] Sprint retrospective
-
+> **Note**
+> After completing a task listed on the sprint backlog, the team member responsible for it should resolve it so that it would be appropriately reflected on the sprint burndown chart.
 ---
 
 ## Setting up Jira
