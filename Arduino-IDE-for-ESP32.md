@@ -1,5 +1,3 @@
-# Arduino IDE for ESP32
-
 ## Contents
 - [Installing the Arduino IDE](#installing-the-arduino-ide)
 - [Installing the ESP32 Board in Arduino IDE](#installing-the-esp32-board-in-arduino-ide)
