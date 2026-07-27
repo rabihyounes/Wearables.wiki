@@ -1,5 +1,3 @@
-# Scrum and Agile Project Management
-
 ## Contents
 
 - [Weekly Deliverables](#weekly-deliverables)
