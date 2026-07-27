@@ -4,9 +4,9 @@
 
 ---
 ## Installing the Arduino IDE
+![Download IDE](https://raw.githubusercontent.com/Yi-ChyunWong/Wearables/main/images/Arduino_IDE_for_ESP32/download_ide.png)
 
 Download the Arduino IDE from the [official Arduino website](https://www.arduino.cc/en/software). Choose the version that corresponds to your operating system (Windows, macOS, or Linux) and follow the installation instructions provided in this [guide](https://docs.arduino.cc/software/ide-v2/tutorials/getting-started/ide-v2-downloading-and-installing/).
-![Download IDE](https://raw.githubusercontent.com/Yi-ChyunWong/Wearables/main/images/Arduino_IDE_for_ESP32/download_ide.png)
 
 ---
 ## Installing the ESP32 Board in Arduino IDE
