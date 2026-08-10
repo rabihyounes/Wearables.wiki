@@ -41,7 +41,7 @@ Before uploading any code, make sure your ESP32 board is connected to your compu
 
 Paste the following code into the Arduino IDE:
 
-```cpp
+```arduino
 void setup() {
   Serial.begin(115200);
   Serial.println("Hello World from ESP32!");
