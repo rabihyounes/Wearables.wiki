@@ -35,7 +35,7 @@ After installation, go to **Tools > Board > esp32** and select the specific ESP3
 
 ![Select Port](https://raw.githubusercontent.com/Yi-ChyunWong/Wearables/main/images/Arduino_IDE_for_ESP32/select_port.png)
 
-Go to **Tools > Port** and select the port that corresponds to your ESP32 board (COM5 in this example). If you are unsure which port to select, you can check the available ports before and after plugging in your ESP32 board to identify the correct one.
+Before uploading any code, make sure your ESP32 board is connected to your computer. Then, go to **Tools > Port** and select the port that corresponds to your ESP32 board (COM5 in this example). If you are unsure which port to select, you can check the available ports before and after plugging in your ESP32 board to identify the correct one.
 
 ### Step 6: Hello World Example
 
