@@ -95,4 +95,5 @@ void loop() {
 ## Other Voltage Dividers
 
 ![Photoresistor](https://raw.githubusercontent.com/Yi-ChyunWong/Wearables/main/images/FSR_Demo/photoresistor.png)
+
 For other resistive sensors, such as a photoresistor, we can use the same voltage divider circuit, replacing the FSR with the resistive sensor, and measure the voltage across the fixed resistor to determine the resistance of the sensor. Remember to check the datasheet of the sensor to understand how to interpret the resistance readings and convert them to meaningful values.
