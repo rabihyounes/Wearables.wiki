@@ -1,8 +1,11 @@
+# Force Sensitive Resistor (FSR) Demo
+
 ## Contents
 - [Principles of FSR](#principles-of-fsr)
 - [Wiring](#wiring)
 - [Code](#code)
 - [Testing](#testing)
+- [Other Voltage Dividers](#other-voltage-dividers)
 
 ---
 
@@ -86,3 +89,10 @@ void loop() {
 ![Test FSR](https://raw.githubusercontent.com/Yi-ChyunWong/Wearables/main/images/FSR_Demo/test_fsr.png)
 ![Test FSR Plot](https://raw.githubusercontent.com/Yi-ChyunWong/Wearables/main/images/FSR_Demo/test_fsr_plot.png)
 2. Test the FSR by pinching it between you fingers and applying different amounts of force. You should see the voltage readings change in response to the force applied. The more force you apply, the higher the voltage reading will be, indicating that the resistance of the FSR is decreasing. 
+
+---
+
+## Other Voltage Dividers
+
+![Photoresistor](https://raw.githubusercontent.com/Yi-ChyunWong/Wearables/main/images/FSR_Demo/photoresistor.png)
+For other resistive sensors, such as a photoresistor, we can use the same voltage divider circuit, replacing the FSR with the resistive sensor, and measure the voltage across the fixed resistor to determine the resistance of the sensor. Remember to check the datasheet of the sensor to understand how to interpret the resistance readings and convert them to meaningful values.
