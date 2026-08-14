@@ -1,5 +1,3 @@
-# Force Sensitive Resistor (FSR) Demo
-
 ## Contents
 - [Principles of FSR](#principles-of-fsr)
 - [Wiring](#wiring)
