@@ -17,7 +17,7 @@ For this course, we will be using these basic functions of a digital multimeter:
 The benchtop multimeter used in the lab is the Agilent 34410A. For more advanced functions, check the [user manual of the multimeter](https://sites.bu.edu/engcourses/files/2016/08/agilent34410.pdf).
 
 ### Setup
-![Leads](https://githubusercontent.com/Yi-ChyunWong/Wearables/main/images/lab_equipments/leads.png)
+![Leads](https://raw.githubusercontent.com/Yi-ChyunWong/Wearables/main/images/lab_equipments/leads.png)
 ![Leads Grabber](https://githubusercontent.com/Yi-ChyunWong/Wearables/main/images/Lab_Equipments/leads_grabber.png)
 
 1. Prepare a pair of test leads for the multimeter. The test leads are usually color-coded: red for positive and black for negative. Attach the grabbers to the ends of the test leads to connect the lead to the circuit without holding the lead with your hands.
@@ -27,14 +27,14 @@ The benchtop multimeter used in the lab is the Agilent 34410A. For more advanced
 3. Turn on the multimeter by pressing the power button.
 
 ### DC Voltage
-![DC Voltage](https://githubusercontent.com/Yi-ChyunWong/Wearables/main/images/Lab_Equipments/dc_voltage.png)
+![DC Voltage](https://raw.githubusercontent.com/Yi-ChyunWong/Wearables/main/images/Lab_Equipments/dc_voltage.png)
 
 1. Make sure that the test leads are connected to the multimeter correctly. The black lead should be connected to the LO terminal, and the red lead should be connected to the V $\Omega$ terminal.
 
 2. The default mode of the multimeter is DC voltage. If it is not in DC voltage mode, press on the "DC V" button to switch to DC voltage mode.  
 
-![Measure DC Voltage](https://githubusercontent.com/Yi-ChyunWong/Wearables/main/images/Lab_Equipments/measuring.png)
-![DC Readings](https://githubusercontent.com/Yi-ChyunWong/Wearables/main/images/Lab_Equipments/dc_readings.png)
+![Measure DC Voltage](https://raw.githubusercontent.com/Yi-ChyunWong/Wearables/main/images/Lab_Equipments/measuring.png)
+![DC Readings](https://raw.githubusercontent.com/Yi-ChyunWong/Wearables/main/images/Lab_Equipments/dc_readings.png)
 
 3. Connect the test leads to the circuit. For example, to measure the voltage across a resistor, connect the red lead to one end of the resistor (the positive side) and the black lead to the other end (ground or the negative side).
 
@@ -42,13 +42,13 @@ The benchtop multimeter used in the lab is the Agilent 34410A. For more advanced
 
 ### DC Current
 
-![DC Current](https://githubusercontent.com/Yi-ChyunWong/Wearables/main/images/Lab_Equipments/dc_current.png)
+![DC Current](https://raw.githubusercontent.com/Yi-ChyunWong/Wearables/main/images/Lab_Equipments/dc_current.png)
 
 1. Make sure that the test leads are connected to the multimeter correctly. The black lead should be connected to the LO terminal, and the red lead should be connected to the I terminal.
 
 2. Press on the "Shift" button, then press on the "DC V" button to switch to DC current mode.
 
-![Current](https://githubusercontent.com/Yi-ChyunWong/Wearables/main/images/Lab_Equipments/current.png)
+![Current](https://raw.githubusercontent.com/Yi-ChyunWong/Wearables/main/images/Lab_Equipments/current.png)
 
 3. Connect the test leads in series with the circuit to measure the current. For example, to measure the current through a resistor, connect the red lead to one end of the resistor and the black lead to the other end of the resistor.
 
@@ -56,14 +56,14 @@ The benchtop multimeter used in the lab is the Agilent 34410A. For more advanced
 
 ### Resistance
 
-![Resistance](https://githubusercontent.com/Yi-ChyunWong/Wearables/main/images/Lab_Equipments/resistance.png)
+![Resistance](https://raw.githubusercontent.com/Yi-ChyunWong/Wearables/main/images/Lab_Equipments/resistance.png)
 
 1. Make sure that the test leads are connected to the multimeter correctly. The black lead should be connected to the LO terminal, and the red lead should be connected to the V $\Omega$ terminal.
 
 2. Press on the "Ω" button to switch to resistance mode.
 
-![Resistor](https://githubusercontent.com/Yi-ChyunWong/Wearables/main/images/Lab_Equipments/resistor.png)
-![Resistance Readings](https://githubusercontent.com/Yi-ChyunWong/Wearables/main/images/Lab_Equipments/resistance_readings.png)
+![Resistor](https://raw.githubusercontent.com/Yi-ChyunWong/Wearables/main/images/Lab_Equipments/resistor.png)
+![Resistance Readings](https://raw.githubusercontent.com/Yi-ChyunWong/Wearables/main/images/Lab_Equipments/resistance_readings.png)
 
 3. Connect the test leads to two ends of a circuit to measure the resistance. For example, to measure the resistance of a resistor, connect the red lead to one end of the resistor and the black lead to the other end.
 
@@ -71,13 +71,13 @@ The benchtop multimeter used in the lab is the Agilent 34410A. For more advanced
 
 ### Continuity
 
-![Continuity](https://githubusercontent.com/Yi-ChyunWong/Wearables/main/images/Lab_Equipments/continuity.png)
+![Continuity](https://raw.githubusercontent.com/Yi-ChyunWong/Wearables/main/images/Lab_Equipments/continuity.png)
 
 1. Make sure that the test leads are connected to the multimeter correctly. The black lead should be connected to the LO terminal, and the red lead should be connected to the V $\Omega$ terminal.
 
 2. Continuity is used to check if there is a complete path for current to flow in a circuit. This is usually done to check if a wire is broken or if some parts of a circuit are accidentally shorted together. Press on the "Cont" button to switch to continuity mode.
 
-![Short](https://githubusercontent.com/Yi-ChyunWong/Wearables/main/images/Lab_Equipments/short.png)
-![Open](https://githubusercontent.com/Yi-ChyunWong/Wearables/main/images/Lab_Equipments/open.png)
+![Short](https://raw.githubusercontent.com/Yi-ChyunWong/Wearables/main/images/Lab_Equipments/short.png)
+![Open](https://raw.githubusercontent.com/Yi-ChyunWong/Wearables/main/images/Lab_Equipments/open.png)
 
 3. Connect the test leads to two ends of a circuit. If there is continuity (a complete path for current to flow), the multimeter will beep and display a low resistance value. If there is no continuity (either open circuit or high resistance), the multimeter will display "Open".
