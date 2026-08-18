@@ -17,8 +17,8 @@ For this course, we will be using these basic functions of a digital multimeter:
 The benchtop multimeter used in the lab is the Agilent 34410A. For more advanced functions, check the [user manual of the multimeter](https://sites.bu.edu/engcourses/files/2016/08/agilent34410.pdf).
 
 ### Setup
-![Leads](https://raw.githubusercontent.com/Yi-ChyunWong/Wearables/main/images/lab_equipments/leads.png)
-![Leads Grabber](https://githubusercontent.com/Yi-ChyunWong/Wearables/main/images/Lab_Equipments/leads_grabber.png)
+![Leads](https://raw.githubusercontent.com/Yi-ChyunWong/Wearables/main/images/Lab_Equipments/leads.png)
+![Leads Grabber](https://raw.githubusercontent.com/Yi-ChyunWong/Wearables/main/images/Lab_Equipments/leads_grabber.png)
 
 1. Prepare a pair of test leads for the multimeter. The test leads are usually color-coded: red for positive and black for negative. Attach the grabbers to the ends of the test leads to connect the lead to the circuit without holding the lead with your hands.
 
