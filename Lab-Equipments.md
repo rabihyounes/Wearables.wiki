@@ -81,3 +81,19 @@ The benchtop multimeter used in the lab is the Agilent 34410A. For more advanced
 ![Open](https://raw.githubusercontent.com/Yi-ChyunWong/Wearables/main/images/Lab_Equipments/open.png)
 
 3. Connect the test leads to two ends of a circuit. If there is continuity (a complete path for current to flow), the multimeter will beep and display a low resistance value. If there is no continuity (either open circuit or high resistance), the multimeter will display "Open".
+
+---
+
+## Oscilloscope
+
+![Oscilloscope](https://raw.githubusercontent.com/Yi-ChyunWong/Wearables/main/images/Lab_Equipments/oscilloscope.png)
+
+While you may not need to use an oscilloscope in this course, it is a useful tool for visualizing electrical signals, especially analog signals. The oscilloscope used in the lab is the KeySight InfiniiVision DSOX3012A. For more advanced functions, check the [user manual of the oscilloscope](https://assets.testequity.com/te1/Documents/pdf/keysight/3000X_data_sheet.pdf).
+
+---
+
+## DC Power Supply
+
+![DC Power Supply](https://raw.githubusercontent.com/Yi-ChyunWong/Wearables/main/images/Lab_Equipments/dc_power_supply.png)
+
+The DC power supply is used to provide a stable voltage and current to a circuit. The DC power supply used in the lab is the Agilent E3631A. For more advanced functions, check the [user manual of the DC power supply](https://www.keysight.com/mx/en/assets/7018-06785/data-sheets/5968-9726.pdf).
