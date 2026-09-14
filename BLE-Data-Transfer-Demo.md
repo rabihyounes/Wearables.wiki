@@ -13,7 +13,7 @@
 
 ## Overview
 
-This is a demo of **Bluetooth Low Energy (BLE) data transfer** between an ESP32 and a PC: how to advertise a device, define a GATT service/characteristic, push data with Notify, and have a PC (Python + `bleak`) scan for that device, connect, subscribe, and receive the data in real time.
+This is a demo of **Bluetooth Low Energy (BLE) data transfer** between an ESP32 and a PC, in **both directions**: how to advertise a device, define a GATT service with characteristics, push data ESP32 → PC with Notify, accept data PC → ESP32 with Write, and have a PC (Python + `bleak`) scan for the device, connect, subscribe, receive, *and send* in real time.
 
 The sensor used to generate real data here — a TCS34725 RGB color sensor — is **genuinely arbitrary**. It just happened to be the sensor on hand to have *something real* flowing through the pipe instead of random numbers. The actual point of this demo, and the part worth reading closely, is the **BLE mechanism itself**: Advertising, Service, Characteristic, Notify, and how a PC scans for and subscribes to a BLE peripheral. Swap in a completely different sensor — or no sensor at all, e.g. just send a counter or `millis()` — and everything below about BLE still applies unchanged. See [Using a Different Sensor](#using-a-different-sensor) for exactly what would need to change (short version: almost nothing about the BLE code).
 
@@ -34,6 +34,7 @@ A few core BLE concepts this demo puts into practice:
 - **Advertising**: before anything can connect, a BLE device broadcasts small packets announcing "I exist, here's my name" (`Wearable_BLE_Test` in this demo). This is *all* a scanner sees before connecting — it's how a PC finds the device in the first place.
 - **GATT Service & Characteristic**: once connected, a BLE device organizes its data as a **Service** (a logical grouping, identified by a UUID) containing one or more **Characteristics** (the actual data slots, each with its own UUID). Think of the Service as a folder and Characteristics as the files inside it. This demo defines one Service with one Characteristic.
 - **Notify**: a Characteristic can be configured so the peripheral (ESP32) *pushes* new values to the connected central (PC) whenever it wants, instead of the PC having to repeatedly ask ("poll") for new data. This is what makes a live, real-time stream possible instead of one-off reads.
+- **Write**: the reverse direction — a Characteristic can also be configured so the central (PC) can send data *to* the peripheral (ESP32). This demo uses a second Characteristic just for this, so the PC can type a message and have the ESP32 receive and print it — the same GATT connection carries data both ways, just through two different Characteristics (one Notify, one Write).
 - **UUIDs**: every Service and Characteristic is identified by a UUID (a long unique ID), not a name — both sides (ESP32 firmware and PC script) must use the exact same UUIDs to find each other's data, which is why the demo defines `SERVICE_UUID`/`CHARACTERISTIC_UUID` as constants shared conceptually between the two programs.
 - **Central vs. Peripheral**: the ESP32 is the **peripheral** (it advertises, and waits to be connected to). The PC is the **central** (it scans and initiates the connection). This is the typical role split for a wearable/sensor talking to a phone or laptop.
 
@@ -44,16 +45,20 @@ A few core BLE concepts this demo puts into practice:
 ```mermaid
 flowchart LR
     subgraph ESP32["ESP32 (BLE Peripheral)"]
-        A[Sensor reading] --> B[Write to Characteristic]
+        A[Sensor reading] --> B[Color Characteristic]
         B --> C[Notify]
+        H[onWrite callback] --> I[Serial.println]
+        G[Command Characteristic] --> H
     end
-    C -->|Bluetooth Low Energy| D["PC (BLE Central): Bleak scan/connect/subscribe"]
+    C -->|Notify: ESP32 to PC| D["PC (BLE Central): Bleak"]
     D --> E[Parse bytes]
     E --> F[Matplotlib live plot]
+    D -->|"input() at Send>"| J[write_gatt_char]
+    J -->|Write: PC to ESP32| G
 ```
 
-- **ESP32**: advertises as `Wearable_BLE_Test`, exposes one GATT service with one Notify characteristic, and pushes a few bytes of data once every 500 ms while a client is connected. *What those bytes mean is entirely up to whatever is generating them* — see [The Sensor Used in This Demo](#the-sensor-used-in-this-demo).
-- **PC**: a single Python script (`bleak` + `matplotlib`) does the scan → connect → subscribe → receive → parse → plot loop automatically.
+- **ESP32**: advertises as `Wearable_BLE_Test`, exposes one GATT service with **two** characteristics — a Notify one it pushes sensor bytes through every 500 ms, and a Write one it listens on for text from the PC. *What the Notify bytes mean is entirely up to whatever is generating them* — see [The Sensor Used in This Demo](#the-sensor-used-in-this-demo).
+- **PC**: a single Python script (`bleak` + `matplotlib`) does the scan → connect → subscribe → receive → parse → plot loop automatically, while also running an input prompt (`Send>`) concurrently that writes whatever you type to the ESP32's Command characteristic.
 
 ---
 
@@ -73,7 +78,8 @@ Full firmware (`BLE_Wearable_Demo.ino`) — the **BLE-related lines are what mat
 // BLE Wearable Demo - ESP32 firmware
 //
 // Reads real RGB color data from a TCS34725 sensor and streams it to the
-// PC over BLE Notify.
+// PC over BLE Notify, and accepts text messages back from the PC over a
+// second, Write-only characteristic.
 //
 // Libraries: built-in "ESP32 BLE Arduino" (BLEDevice / BLEServer / BLE2902)
 //            "Adafruit TCS34725" (Library Manager; pulls in Adafruit BusIO)
@@ -89,12 +95,23 @@ Full firmware (`BLE_Wearable_Demo.ino`) — the **BLE-related lines are what mat
 #define DEVICE_NAME         "Wearable_BLE_Test"
 #define SERVICE_UUID        "12345678-1234-1234-1234-1234567890ab"
 #define CHARACTERISTIC_UUID "abcd1234-ab12-cd34-ef56-1234567890ab"
+// Separate characteristic for PC -> ESP32 messages (write-only).
+#define COMMAND_CHARACTERISTIC_UUID "abcd1234-ab12-cd34-ef56-1234567890ac"
 
 Adafruit_TCS34725 tcs = Adafruit_TCS34725(TCS34725_INTEGRATIONTIME_50MS, TCS34725_GAIN_4X);
 
 BLECharacteristic *colorCharacteristic = nullptr;
+BLECharacteristic *commandCharacteristic = nullptr;
 BLEServer *bleServer = nullptr;
 volatile bool deviceConnected = false;
+
+class CommandCallbacks : public BLECharacteristicCallbacks {
+  void onWrite(BLECharacteristic *characteristic) override {
+    String value = characteristic->getValue();
+    Serial.print("Received from PC: ");
+    Serial.println(value);
+  }
+};
 
 class ServerCallbacks : public BLEServerCallbacks {
   void onConnect(BLEServer *server) override {
@@ -139,6 +156,11 @@ void setup() {
       BLECharacteristic::PROPERTY_READ | BLECharacteristic::PROPERTY_NOTIFY);
   colorCharacteristic->addDescriptor(new BLE2902());
 
+  commandCharacteristic = service->createCharacteristic(
+      COMMAND_CHARACTERISTIC_UUID,
+      BLECharacteristic::PROPERTY_WRITE);
+  commandCharacteristic->setCallbacks(new CommandCallbacks());
+
   service->start();
 
   BLEAdvertising *advertising = BLEDevice::getAdvertising();
@@ -179,13 +201,15 @@ This is the part of the code that matters regardless of what sensor (if any) you
 - `BLEDevice::init(DEVICE_NAME)` — starts the BLE stack and sets the device's advertised name.
 - `BLEDevice::createServer()` + `setCallbacks(new ServerCallbacks())` — creates the local GATT server and registers callbacks for connect/disconnect events.
 - `server->createService(SERVICE_UUID)` — defines the GATT **Service** (the "folder"), identified by a UUID you make up.
-- `service->createCharacteristic(CHARACTERISTIC_UUID, PROPERTY_READ | PROPERTY_NOTIFY)` — defines the **Characteristic** (the "file" inside the folder) that will actually carry data, with its own UUID, marked readable and notifiable.
+- `service->createCharacteristic(CHARACTERISTIC_UUID, PROPERTY_READ | PROPERTY_NOTIFY)` — defines the Notify **Characteristic** (the "file" inside the folder) that carries sensor data, with its own UUID.
 - `colorCharacteristic->addDescriptor(new BLE2902())` — adds the CCCD descriptor a Characteristic needs before Notify will actually work; this is boilerplate you always need for Notify.
+- `service->createCharacteristic(COMMAND_CHARACTERISTIC_UUID, PROPERTY_WRITE)` — defines a **second** Characteristic, this one for the opposite direction: the PC writes to it, the ESP32 receives.
+- `commandCharacteristic->setCallbacks(new CommandCallbacks())` + `CommandCallbacks::onWrite(...)` — registers a callback that fires automatically whenever the PC writes to that Characteristic; `characteristic->getValue()` retrieves exactly the bytes the PC sent.
 - `advertising->addServiceUUID(SERVICE_UUID)` + `BLEDevice::startAdvertising()` — starts broadcasting "I exist, here's my Service" so a PC scanner can find it.
 - `deviceConnected` is toggled by the `ServerCallbacks` methods (`onConnect`/`onDisconnect`), which fire when a PC client connects/disconnects. `onDisconnect` explicitly restarts advertising — BLE stops advertising once a client connects, and won't resume on its own after they disconnect.
-- `colorCharacteristic->setValue(payload, N)` + `->notify()` — this is the actual "send data" step: write `N` bytes into the Characteristic, then push them to the connected PC immediately via Notify (instead of waiting for the PC to ask).
+- `colorCharacteristic->setValue(payload, N)` + `->notify()` — this is the "send data to PC" step: write `N` bytes into the Characteristic, then push them immediately via Notify (instead of waiting for the PC to ask).
 
-**Sensor-specific lines** (only these would change for a different sensor — see [Using a Different Sensor](#using-a-different-sensor)): the `Adafruit_TCS34725` include/object, `Wire.begin(21, 22)`, `tcs.begin()`, and the two `tcs.getRGB(...)` calls that fill `r`/`g`/`b` before they get packed into `payload[]`.
+**Sensor-specific lines** (only these would change for a different sensor — see [Using a Different Sensor](#using-a-different-sensor)): the `Adafruit_TCS34725` include/object, `Wire.begin(21, 22)`, `tcs.begin()`, and the two `tcs.getRGB(...)` calls that fill `r`/`g`/`b` before they get packed into `payload[]`. Everything to do with `commandCharacteristic`/`CommandCallbacks` is BLE plumbing, not sensor-specific — it stays as-is no matter what sensor you use.
 
 ---
 
@@ -198,6 +222,9 @@ Single script, `main.py`, using [`bleak`](https://github.com/hbldh/bleak) (cross
 
 scan -> discover ESP32 -> connect -> subscribe Notify
 -> receive -> parse -> print -> live plot
+
+Also runs a concurrent "Send>" prompt that writes typed text to the
+ESP32's command characteristic (PC -> ESP32 direction).
 """
 
 import asyncio
@@ -209,6 +236,7 @@ from bleak import BleakClient, BleakScanner
 
 DEVICE_NAME = "Wearable_BLE_Test"
 CHARACTERISTIC_UUID = "abcd1234-ab12-cd34-ef56-1234567890ab"
+COMMAND_CHARACTERISTIC_UUID = "abcd1234-ab12-cd34-ef56-1234567890ac"
 
 MAX_POINTS = 60  # seconds of history shown on the plot
 
@@ -222,6 +250,17 @@ async def find_device(timeout: float = 10.0):
         sys.exit(1)
     print(f"Found device: {device.name} [{device.address}]")
     return device
+
+
+async def send_loop(client: BleakClient):
+    """Read lines from stdin and write each one to the ESP32 as a command."""
+    loop = asyncio.get_event_loop()
+    while client.is_connected:
+        text = await loop.run_in_executor(None, input, "Send> ")
+        if not text:
+            continue
+        await client.write_gatt_char(COMMAND_CHARACTERISTIC_UUID, text.encode())
+        print(f"Sent: {text}")
 
 
 async def main():
@@ -248,7 +287,8 @@ async def main():
     def handle_notification(_sender, data: bytearray):
         nonlocal t
         r, g, b = data[0], data[1], data[2]
-        print(f"R: {r:3d}  G: {g:3d}  B: {b:3d}")
+        # Not printed here: it would flood the terminal and collide with
+        # the "Send>" input prompt below. The live plot already shows it.
 
         times.append(t)
         reds.append(r)
@@ -265,7 +305,10 @@ async def main():
 
     async with BleakClient(device) as client:
         print(f"Connected to {DEVICE_NAME}")
+
         await client.start_notify(CHARACTERISTIC_UUID, handle_notification)
+
+        sender = asyncio.ensure_future(send_loop(client))
         try:
             while client.is_connected:
                 await asyncio.sleep(0.2)
@@ -273,6 +316,7 @@ async def main():
         except KeyboardInterrupt:
             pass
         finally:
+            sender.cancel()
             await client.stop_notify(CHARACTERISTIC_UUID)
 
     print("Disconnected.")
@@ -294,9 +338,11 @@ matplotlib>=3.7
 - `BleakClient(device)` used as an `async with` context manager — this is the **connect** step; the connection is automatically closed when the `with` block exits.
 - `client.start_notify(CHARACTERISTIC_UUID, handle_notification)` — this is the **subscribe** step: tells the ESP32 (via the CCCD descriptor set up in the firmware) to start pushing Notify updates, and registers `handle_notification` as the callback that runs every time one arrives. `CHARACTERISTIC_UUID` here must be the exact same UUID as `CHARACTERISTIC_UUID` in the `.ino`.
 - `handle_notification(_sender, data: bytearray)` — this callback *is* the receive step; `data` is exactly the raw bytes the ESP32 sent via `setValue()`/`notify()`. Everything inside this function about what `data[0]`, `data[1]`, `data[2]` mean is sensor-specific parsing, not BLE.
+- `client.write_gatt_char(COMMAND_CHARACTERISTIC_UUID, text.encode())` — this is the **write** step, the reverse direction: sends raw bytes from the PC to the ESP32's Command characteristic (received there by the `onWrite` callback in the `.ino`). `text.encode()` turns the Python string into bytes, since BLE only carries bytes.
+- `send_loop` runs `input("Send> ")` inside `loop.run_in_executor(...)` so the blocking keyboard read doesn't freeze the rest of the program (the notification handling and plot updates keep running concurrently via `asyncio.ensure_future(send_loop(client))`).
 - `client.stop_notify(...)` — unsubscribes cleanly before disconnecting.
 
-**Sensor-specific lines** (only these would change for different data): `r, g, b = data[0], data[1], data[2]` and everything below it that's building the R/G/B plot (line setup, `ax.set_ylabel`, `ax.set_ylim`, legend labels).
+**Sensor-specific lines** (only these would change for different data): `r, g, b = data[0], data[1], data[2]` and everything below it that's building the R/G/B plot (line setup, `ax.set_ylabel`, `ax.set_ylim`, legend labels). Everything about `send_loop`/`write_gatt_char` is BLE plumbing and applies unchanged no matter what data you're streaming.
 
 ---
 
@@ -378,6 +424,20 @@ python3 main.py
 On subsequent runs you only need to re-activate the virtual environment (`.venv\Scripts\activate` / `source .venv/bin/activate`) and run the script again — no need to recreate the venv or reinstall dependencies.
 
 Once running, hold a colorful object a few millimeters to 1 cm above the sensor and watch the R/G/B values and the live plot change.
+
+### Testing the PC → ESP32 direction
+
+Once connected, the terminal shows a `Send>` prompt waiting for input. Type anything and press Enter — it's written to the ESP32 over BLE, and the ESP32's Serial Monitor should immediately print what it received:
+
+PowerShell, after typing and sending a message:
+
+![PowerShell showing a sent message](https://raw.githubusercontent.com/rabihyounes/Wearables/main/images/BLE_RGB_Color_Sensor_Demo/pc_send_command.png)
+
+Arduino Serial Monitor, receiving that same message:
+
+![Serial Monitor showing the received message](https://raw.githubusercontent.com/rabihyounes/Wearables/main/images/BLE_RGB_Color_Sensor_Demo/esp32_receive_command.png)
+
+> **Known quirk, not a bug**: `input()` runs in a background thread so it doesn't block the plot/notifications. If you press **Ctrl+C** while sitting at the `Send>` prompt, the program can look stuck — Python waits for that background thread to finish before it can fully exit, and the thread is still blocked waiting for you to type. Press **Enter** once more at the leftover `Send>` prompt and it will exit normally.
 
 ---
 
